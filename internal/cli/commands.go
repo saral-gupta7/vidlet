@@ -26,11 +26,11 @@ var (
 )
 
 func status(format string, a ...any) {
-	fmt.Fprintln(stderrW, th.Dim.Render(fmt.Sprintf(format, a...)))
+	lipgloss.Fprintln(stderrW, th.Dim.Render(fmt.Sprintf(format, a...)))
 }
 
 func success(format string, a ...any) {
-	fmt.Fprintln(stderrW, th.OK.Render("✓ ")+fmt.Sprintf(format, a...))
+	lipgloss.Fprintln(stderrW, th.OK.Render("✓ ")+fmt.Sprintf(format, a...))
 }
 
 // ---- info -------------------------------------------------------------------------
@@ -60,7 +60,7 @@ func (a *app) infoCmd() *cobra.Command {
 				fmt.Println()
 				return err
 			}
-			fmt.Println(infoCard(v))
+			lipgloss.Println(infoCard(v))
 			return nil
 		},
 	}
@@ -292,12 +292,12 @@ func (a *app) doctorCmd() *cobra.Command {
 					if required {
 						mark, ok = th.Err.Render("✗"), false
 					}
-					fmt.Printf("%s %-10s %s\n", mark, name, th.Dim.Render("not found — "+hint))
+					lipgloss.Printf("%s %-10s %s\n", mark, name, th.Dim.Render("not found — "+hint))
 					return
 				}
 				out, _ := exec.CommandContext(ctx(cmd), path, args...).CombinedOutput()
 				ver := strings.TrimSpace(strings.SplitN(string(out), "\n", 2)[0])
-				fmt.Printf("%s %-10s %s %s\n", th.OK.Render("✓"), name, ver, th.Faded.Render(path))
+				lipgloss.Printf("%s %-10s %s %s\n", th.OK.Render("✓"), name, ver, th.Faded.Render(path))
 			}
 			ffmpeg := a.cfg.FFmpeg
 			if ffmpeg == "" {
@@ -310,16 +310,16 @@ func (a *app) doctorCmd() *cobra.Command {
 			dir := a.cfg.OutDir
 			if err := os.MkdirAll(dir, 0o755); err != nil {
 				ok = false
-				fmt.Printf("%s %-10s %s\n", th.Err.Render("✗"), "output", err)
+				lipgloss.Printf("%s %-10s %s\n", th.Err.Render("✗"), "output", err)
 			} else {
-				fmt.Printf("%s %-10s %s\n", th.OK.Render("✓"), "output", dir)
+				lipgloss.Printf("%s %-10s %s\n", th.OK.Render("✓"), "output", dir)
 			}
 
 			if !ok {
 				return errors.New("some required tools are missing")
 			}
-			fmt.Println()
-			fmt.Println(th.Dim.Render("Tip: if YouTube asks you to sign in, pass --cookies-from-browser chrome."))
+			lipgloss.Println()
+			lipgloss.Println(th.Dim.Render("Tip: if YouTube asks you to sign in, pass --cookies-from-browser chrome."))
 			return nil
 		},
 	}
@@ -352,9 +352,9 @@ func (a *app) themesCmd() *cobra.Command {
 				if n == a.cfg.Theme || (a.cfg.Theme == "" && n == tui.DefaultTheme) {
 					marker = t.OK.Render("● ")
 				}
-				fmt.Printf("%s%s  %-13s %s\n", marker, t.Swatch(), t.Gradient(n, true)+strings.Repeat(" ", max(0, 13-len(n))), t.Dim.Render(tui.Themes[n].Description))
+				lipgloss.Printf("%s%s  %-13s %s\n", marker, t.Swatch(), t.Gradient(n, true)+strings.Repeat(" ", max(0, 13-len(n))), t.Dim.Render(tui.Themes[n].Description))
 			}
-			fmt.Println(th.Faded.Render("\nSet one with `ytzap themes <name>`, --theme, $YTZAP_THEME, or ctrl+t in the app."))
+			lipgloss.Println(th.Faded.Render("\nSet one with `ytzap themes <name>`, --theme, $YTZAP_THEME, or ctrl+t in the app."))
 			return nil
 		},
 	}

@@ -1,6 +1,6 @@
 #!/bin/sh
 # ytzap installer: downloads the latest release binary for this machine.
-#   curl -fsSL https://ytzap.vercel.app/install.sh | sh
+#   curl -fsSL https://ytzap-cli.vercel.app/install.sh | sh
 # Options (env): YTZAP_VERSION=v0.1.0  YTZAP_INSTALL_DIR=/usr/local/bin
 set -eu
 

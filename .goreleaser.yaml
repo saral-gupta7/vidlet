@@ -33,5 +33,5 @@ changelog:
 
 release:
   footer: |
-    **Install:** `curl -fsSL https://ytzap.vercel.app/install.sh | sh` or `go install github.com/saral-gupta7/ytzap/cmd/ytzap@latest`
+    **Install:** `curl -fsSL https://ytzap-cli.vercel.app/install.sh | sh` or `go install github.com/saral-gupta7/ytzap/cmd/ytzap@latest`
     ytzap needs [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [ffmpeg](https://ffmpeg.org) on your PATH.

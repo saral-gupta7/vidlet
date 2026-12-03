@@ -68,7 +68,7 @@
     caption.textContent = captions[name] || "";
     stage.classList.add("fade");
     try {
-      cache[name] ??= await fetch(`/shots/${name}.html`).then((r) => r.text());
+      cache[name] ??= await fetch(`/shots/${name}`).then((r) => r.text());
       stage.innerHTML = cache[name];
     } finally {
       requestAnimationFrame(() => { fit(); stage.classList.remove("fade"); });

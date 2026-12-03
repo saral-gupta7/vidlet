@@ -8,7 +8,7 @@ Paste a link, then copy any metadata field, preview and save the thumbnail,
 read and search the transcript, and cut a clip, all from one keyboard- and
 mouse-friendly TUI.
 
-[Website](https://ytzap.vercel.app) · [Install](#install) · [Usage](#usage) · [Themes](#themes) · [Scripting](#scripting)
+[Website](https://ytzap-cli.vercel.app) · [Install](#install) · [Usage](#usage) · [Themes](#themes) · [Scripting](#scripting)
 
 <img src="docs/screenshots/info.png" alt="ytzap info tab" width="860">
 
@@ -50,7 +50,7 @@ Then pick one:
 go install github.com/saral-gupta7/ytzap/cmd/ytzap@latest
 
 # Script: macOS / Linux, latest release binary into ~/.local/bin
-curl -fsSL https://ytzap.vercel.app/install.sh | sh
+curl -fsSL https://ytzap-cli.vercel.app/install.sh | sh
 
 # Or download an archive for macOS, Linux or Windows:
 # https://github.com/saral-gupta7/ytzap/releases
