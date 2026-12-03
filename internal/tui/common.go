@@ -13,7 +13,7 @@ import (
 	"charm.land/lipgloss/v2"
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/saral-gupta7/ytzap/internal/core"
+	"github.com/saral-gupta7/vidlet/internal/core"
 )
 
 // Options configures the TUI.

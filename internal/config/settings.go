@@ -14,7 +14,7 @@ type Settings struct {
 	OutDir string `json:"output,omitempty"`
 }
 
-// SettingsPath is $XDG_CONFIG_HOME/ytzap/config.json (default ~/.config/ytzap).
+// SettingsPath is $XDG_CONFIG_HOME/vidlet/config.json (default ~/.config/vidlet).
 func SettingsPath() string {
 	dir := os.Getenv("XDG_CONFIG_HOME")
 	if dir == "" {
@@ -24,7 +24,7 @@ func SettingsPath() string {
 		}
 		dir = filepath.Join(home, ".config")
 	}
-	return filepath.Join(dir, "ytzap", "config.json")
+	return filepath.Join(dir, "vidlet", "config.json")
 }
 
 // LoadSettings reads the settings file; a missing file is not an error.

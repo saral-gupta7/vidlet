@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ytzap — YouTube in your terminal</title>
+  <title>vidlet — YouTube in your terminal</title>
   <meta name="description" content="Inspect metadata, preview thumbnails, search transcripts and cut clips from one fast terminal app. Open source, written in Go.">
   <meta name="theme-color" content="#09090b">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <meta property="og:title" content="ytzap — YouTube in your terminal">
+  <meta property="og:title" content="vidlet — YouTube in your terminal">
   <meta property="og:description" content="Metadata, thumbnails, transcripts and clips in one fast TUI.">
   <meta property="og:image" content="/og.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -21,11 +21,11 @@
 
   <header class="top">
     <div class="wrap bar">
-      <a class="logo" href="/"><span class="mark" aria-hidden="true"></span>ytzap</a>
+      <a class="logo" href="/"><span class="mark" aria-hidden="true"></span>vidlet</a>
       <nav>
-        <a href="https://github.com/saral-gupta7/ytzap#readme">Docs</a>
-        <a href="https://github.com/saral-gupta7/ytzap/releases">Releases</a>
-        <a class="gh" href="https://github.com/saral-gupta7/ytzap" aria-label="GitHub">
+        <a href="https://github.com/saral-gupta7/vidlet#readme">Docs</a>
+        <a href="https://github.com/saral-gupta7/vidlet/releases">Releases</a>
+        <a class="gh" href="https://github.com/saral-gupta7/vidlet" aria-label="GitHub">
           <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
         </a>
       </nav>
@@ -34,25 +34,25 @@
 
   <main>
     <section class="hero wrap">
-      <p class="eyebrow"><span class="pulse"></span>v0.1.0 · open source · MIT</p>
+      <p class="eyebrow"><span class="pulse"></span>v0.2.0 · open source · MIT</p>
       <h1>YouTube, in your terminal<span class="cursor" aria-hidden="true"></span></h1>
       <p class="lede">Inspect metadata, preview thumbnails, search transcripts and cut clips. One fast TUI, with keyboard and mouse.</p>
 
       <div class="get">
         <div class="cmd" id="install">
           <div class="seg" role="tablist" aria-label="Install method">
-            <button role="tab" aria-selected="true" data-cmd="curl -fsSL https://ytzap-cli.vercel.app/install.sh | sh">curl</button>
-            <button role="tab" aria-selected="false" data-cmd="go install github.com/saral-gupta7/ytzap/cmd/ytzap@latest">go</button>
+            <button role="tab" aria-selected="true" data-cmd="curl -fsSL https://vidlet.srlgpta.xyz/install.sh | sh">curl</button>
+            <button role="tab" aria-selected="false" data-cmd="go install github.com/saral-gupta7/vidlet/cmd/vidlet@latest">go</button>
           </div>
-          <code id="cmd">curl -fsSL https://ytzap-cli.vercel.app/install.sh | sh</code>
+          <code id="cmd">curl -fsSL https://vidlet.srlgpta.xyz/install.sh | sh</code>
           <button class="copy" data-target="cmd" aria-label="Copy command"><span>copy</span></button>
         </div>
-        <a class="btn" id="download" href="https://github.com/saral-gupta7/ytzap/releases/latest">
+        <a class="btn" id="download" href="https://github.com/saral-gupta7/vidlet/releases/latest">
           <span id="download-label">Download</span>
           <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2v9m0 0-3.5-3.5M8 11l3.5-3.5M3 14h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
       </div>
-      <p class="fine">macOS · Linux · Windows — needs <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a> and <a href="https://ffmpeg.org">ffmpeg</a> · <a id="other" href="https://github.com/saral-gupta7/ytzap/releases/latest">other builds</a></p>
+      <p class="fine">macOS · Linux · Windows — needs <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a> and <a href="https://ffmpeg.org">ffmpeg</a> · <a id="other" href="https://github.com/saral-gupta7/vidlet/releases/latest">other builds</a></p>
     </section>
 
     <section class="demo wrap" aria-label="Screens">
@@ -89,10 +89,10 @@
       <h2 id="cli-h" class="label">CLI</h2>
       <div class="cli">
         <p>Every feature is a subcommand too. Output goes to stdout and progress to stderr, so it pipes cleanly.</p>
-<pre><code><i>$</i> ytzap info dQw4w9WgXcQ --json | jq .title
-<i>$</i> ytzap transcript URL -f srt &gt; subs.srt
-<i>$</i> ytzap clip URL --from 0:43 --to 1:08 --precise
-<i>$</i> ytzap dl URL --format mp3</code></pre>
+<pre><code><i>$</i> vidlet info dQw4w9WgXcQ --json | jq .title
+<i>$</i> vidlet transcript URL -f srt &gt; subs.srt
+<i>$</i> vidlet clip URL --from 0:43 --to 1:08 --precise
+<i>$</i> vidlet dl URL --format mp3</code></pre>
       </div>
     </section>
 
@@ -100,10 +100,10 @@
       <p>Ready when you are.</p>
       <div class="get">
         <div class="cmd">
-          <code id="cmd2">go install github.com/saral-gupta7/ytzap/cmd/ytzap@latest</code>
+          <code id="cmd2">go install github.com/saral-gupta7/vidlet/cmd/vidlet@latest</code>
           <button class="copy" data-target="cmd2" aria-label="Copy command"><span>copy</span></button>
         </div>
-        <a class="btn ghost" href="https://github.com/saral-gupta7/ytzap">Star on GitHub</a>
+        <a class="btn ghost" href="https://github.com/saral-gupta7/vidlet">Star on GitHub</a>
       </div>
     </section>
   </main>

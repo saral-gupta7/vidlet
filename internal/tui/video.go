@@ -8,8 +8,8 @@ import (
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
 
-	"github.com/saral-gupta7/ytzap/internal/core"
-	"github.com/saral-gupta7/ytzap/internal/timecode"
+	"github.com/saral-gupta7/vidlet/internal/core"
+	"github.com/saral-gupta7/vidlet/internal/timecode"
 )
 
 // tab is one feature panel on the video screen.
@@ -162,7 +162,7 @@ func (m *videoModel) header(width int) string {
 	}
 	sub := t.Dim.Render(truncate(strings.Join(meta, "  ·  "), innerW))
 
-	brand := t.Badge.Render("ytzap")
+	brand := t.Badge.Render("vidlet")
 	crumbs := brand + "  " + mark("header:url", t.Faded.Render(v.ID+" · copy"))
 
 	return lipgloss.JoinVertical(lipgloss.Left, crumbs, "", title, sub)

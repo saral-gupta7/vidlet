@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/saral-gupta7/ytzap/internal/ytdlp"
+	"github.com/saral-gupta7/vidlet/internal/ytdlp"
 )
 
 const zoo = "https://youtu.be/jNQXAC9IVRw" // "Me at the zoo", 19s

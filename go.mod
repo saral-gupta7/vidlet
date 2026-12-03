@@ -1,4 +1,4 @@
-module github.com/saral-gupta7/ytzap
+module github.com/saral-gupta7/vidlet
 
 go 1.26.0
 

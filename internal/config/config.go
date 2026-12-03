@@ -1,4 +1,4 @@
-// Package config resolves ytzap settings from flags, environment variables
+// Package config resolves vidlet settings from flags, environment variables
 // and defaults (in that order of precedence).
 package config
 
@@ -22,14 +22,14 @@ type Config struct {
 
 // Environment variable names.
 const (
-	EnvOutDir   = "YTZAP_OUTPUT"
-	EnvYtDlp    = "YTZAP_YTDLP"
-	EnvFFmpeg   = "YTZAP_FFMPEG"
-	EnvCookieBr = "YTZAP_COOKIES_FROM_BROWSER"
-	EnvCookies  = "YTZAP_COOKIES"
-	EnvArgs     = "YTZAP_YTDLP_ARGS"
-	EnvTheme    = "YTZAP_THEME"
-	EnvImages   = "YTZAP_IMAGES"
+	EnvOutDir   = "VIDLET_OUTPUT"
+	EnvYtDlp    = "VIDLET_YTDLP"
+	EnvFFmpeg   = "VIDLET_FFMPEG"
+	EnvCookieBr = "VIDLET_COOKIES_FROM_BROWSER"
+	EnvCookies  = "VIDLET_COOKIES"
+	EnvArgs     = "VIDLET_YTDLP_ARGS"
+	EnvTheme    = "VIDLET_THEME"
+	EnvImages   = "VIDLET_IMAGES"
 )
 
 // Defaults returns settings from the environment, then the settings file,
@@ -52,16 +52,16 @@ func Defaults() Config {
 	return c
 }
 
-// DefaultOutDir is ~/Downloads/ytzap, or ~/ytzap when there is no Downloads.
+// DefaultOutDir is ~/Downloads/vidlet, or ~/vidlet when there is no Downloads.
 func DefaultOutDir() string {
 	home, err := os.UserHomeDir()
 	if err != nil {
-		return "ytzap"
+		return "vidlet"
 	}
 	if st, err := os.Stat(filepath.Join(home, "Downloads")); err == nil && st.IsDir() {
-		return filepath.Join(home, "Downloads", "ytzap")
+		return filepath.Join(home, "Downloads", "vidlet")
 	}
-	return filepath.Join(home, "ytzap")
+	return filepath.Join(home, "vidlet")
 }
 
 // ExpandHome turns a leading ~ into the home directory and makes p absolute.

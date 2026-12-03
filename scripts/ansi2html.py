@@ -2,7 +2,7 @@
 """Convert a tmux `capture-pane -e` dump into an HTML terminal snippet.
 
 Used to make the README screenshots and the website's terminal mockups from
-real ytzap output. Block characters (▀ ▄ █) are drawn as CSS gradients so
+real vidlet output. Block characters (▀ ▄ █) are drawn as CSS gradients so
 thumbnails and the logo render as crisp cells regardless of font metrics.
 
 usage: ansi2html.py input.ans [--fragment] > out.html

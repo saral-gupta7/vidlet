@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Drives ytzap inside a detached tmux session, captures each screen as ANSI,
+# Drives vidlet inside a detached tmux session, captures each screen as ANSI,
 # then renders PNGs (docs/screenshots) and HTML fragments (site/shots).
 #
 # Needs: tmux, python3, Google Chrome, network access.
@@ -7,19 +7,19 @@ set -euo pipefail
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 WORK=$(mktemp -d)
-OUTDIR=${YTZAP_SHOTS_OUTPUT:-$HOME/Downloads/ytzap}
+OUTDIR=${VIDLET_SHOTS_OUTPUT:-$HOME/Downloads/vidlet}
 CHROME=${CHROME:-"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"}
-BIN="$ROOT/bin/ytzap"
+BIN="$ROOT/bin/vidlet"
 COLS=112 ROWS=32
 
-go build -o "$BIN" "$ROOT/cmd/ytzap"
+go build -o "$BIN" "$ROOT/cmd/vidlet"
 printf 'set -g status off\n' > "$WORK/tmux.conf"
 export TMUX_TMPDIR=$WORK
 
 run() { # run <session> <theme> <args...>
   local s=$1 theme=$2; shift 2
   tmux -f "$WORK/tmux.conf" new-session -d -s "$s" -x $COLS -y $ROWS \
-    "env -u TMUX TERM=xterm-256color COLORTERM=truecolor XDG_CONFIG_HOME=$WORK/cfg YTZAP_OUTPUT=$OUTDIR YTZAP_IMAGES=blocks $BIN --theme $theme $*"
+    "env -u TMUX TERM=xterm-256color COLORTERM=truecolor XDG_CONFIG_HOME=$WORK/cfg VIDLET_OUTPUT=$OUTDIR VIDLET_IMAGES=blocks $BIN --theme $theme $*"
 }
 cap()  { tmux capture-pane -e -p -t "$1" > "$WORK/$2.ans"; }
 keys() { tmux send-keys -t "$@"; }

@@ -8,9 +8,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/saral-gupta7/ytzap/internal/timecode"
-	"github.com/saral-gupta7/ytzap/internal/youtube"
-	"github.com/saral-gupta7/ytzap/internal/ytdlp"
+	"github.com/saral-gupta7/vidlet/internal/timecode"
+	"github.com/saral-gupta7/vidlet/internal/youtube"
+	"github.com/saral-gupta7/vidlet/internal/ytdlp"
 )
 
 // MediaKind is what to produce.
@@ -104,7 +104,7 @@ func (s *Service) Download(ctx context.Context, r DownloadRequest, onEvent func(
 	if err := os.MkdirAll(r.OutDir, 0o755); err != nil {
 		return "", fmt.Errorf("create output folder: %w", err)
 	}
-	tmp, err := os.MkdirTemp("", "ytzap-dl-")
+	tmp, err := os.MkdirTemp("", "vidlet-dl-")
 	if err != nil {
 		return "", err
 	}

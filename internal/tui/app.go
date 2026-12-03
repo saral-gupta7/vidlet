@@ -1,4 +1,4 @@
-// Package tui is ytzap's interactive terminal UI, built on Bubble Tea.
+// Package tui is vidlet's interactive terminal UI, built on Bubble Tea.
 package tui
 
 import (
@@ -10,9 +10,9 @@ import (
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
 
-	"github.com/saral-gupta7/ytzap/internal/config"
-	"github.com/saral-gupta7/ytzap/internal/core"
-	"github.com/saral-gupta7/ytzap/internal/ytdlp"
+	"github.com/saral-gupta7/vidlet/internal/config"
+	"github.com/saral-gupta7/vidlet/internal/core"
+	"github.com/saral-gupta7/vidlet/internal/ytdlp"
 )
 
 type screen int
@@ -345,7 +345,7 @@ func (m *Model) pickerView() string {
 func (m *Model) View() tea.View {
 	var v tea.View
 	v.AltScreen = true
-	v.WindowTitle = "ytzap"
+	v.WindowTitle = "vidlet"
 	v.MouseMode = tea.MouseModeCellMotion
 	if m.quitting || m.width == 0 {
 		return v
@@ -356,7 +356,7 @@ func (m *Model) View() tea.View {
 	switch m.screen {
 	case screenVideo:
 		body = m.video.View(m.width, bodyH)
-		v.WindowTitle = "ytzap · " + m.video.video.Title
+		v.WindowTitle = "vidlet · " + m.video.video.Title
 	default:
 		body = m.home.View(m.width, bodyH)
 	}

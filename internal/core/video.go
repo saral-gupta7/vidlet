@@ -1,4 +1,4 @@
-// Package core is ytzap's domain layer: it turns yt-dlp output into a clean
+// Package core is vidlet's domain layer: it turns yt-dlp output into a clean
 // Video model and implements every feature (metadata, thumbnails, transcripts,
 // downloads) independent of any UI.
 package core
@@ -11,7 +11,7 @@ import (
 	"golang.org/x/text/language"
 	"golang.org/x/text/language/display"
 
-	"github.com/saral-gupta7/ytzap/internal/ytdlp"
+	"github.com/saral-gupta7/vidlet/internal/ytdlp"
 )
 
 // Video is the resolved, UI-friendly view of a YouTube video.

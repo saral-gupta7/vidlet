@@ -1,6 +1,6 @@
 package ytdlp
 
-// Info is the subset of yt-dlp's --dump-single-json output that ytzap uses.
+// Info is the subset of yt-dlp's --dump-single-json output that vidlet uses.
 type Info struct {
 	ID                   string                      `json:"id"`
 	Title                string                      `json:"title"`

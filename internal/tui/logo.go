@@ -9,16 +9,17 @@ import (
 // 3×5 pixel glyphs for the wordmark. Rendered with half blocks, so two pixel
 // rows share one terminal row, and each pixel is two columns wide.
 var glyphs = map[rune][5]string{
-	'y': {"x.x", "x.x", ".x.", ".x.", ".x."},
+	'v': {"x.x", "x.x", "x.x", "x.x", ".x."},
+	'i': {"xxx", ".x.", ".x.", ".x.", "xxx"},
+	'd': {"xx.", "x.x", "x.x", "x.x", "xx."},
+	'l': {"x..", "x..", "x..", "x..", "xxx"},
+	'e': {"xxx", "x..", "xx.", "x..", "xxx"},
 	't': {"xxx", ".x.", ".x.", ".x.", ".x."},
-	'z': {"xxx", "..x", ".x.", "x..", "xxx"},
-	'a': {".x.", "x.x", "xxx", "x.x", "x.x"},
-	'p': {"xx.", "x.x", "xx.", "x..", "x.."},
 }
 
-// Logo renders the gradient "ytzap" wordmark.
+// Logo renders the gradient "vidlet" wordmark.
 func (t Theme) Logo() string {
-	const word = "ytzap"
+	const word = "vidlet"
 	const rows = 6 // 5 pixel rows padded to an even count
 	var grid [rows][]bool
 	for i, r := range word {

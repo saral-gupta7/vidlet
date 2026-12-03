@@ -1,13 +1,13 @@
 version: 2
-project_name: ytzap
+project_name: vidlet
 
 before:
   hooks:
     - go mod tidy
 
 builds:
-  - main: ./cmd/ytzap
-    binary: ytzap
+  - main: ./cmd/vidlet
+    binary: vidlet
     env: [CGO_ENABLED=0]
     goos: [darwin, linux, windows]
     goarch: [amd64, arm64]
@@ -33,5 +33,5 @@ changelog:
 
 release:
   footer: |
-    **Install:** `curl -fsSL https://ytzap-cli.vercel.app/install.sh | sh` or `go install github.com/saral-gupta7/ytzap/cmd/ytzap@latest`
-    ytzap needs [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [ffmpeg](https://ffmpeg.org) on your PATH.
+    **Install:** `curl -fsSL https://vidlet.srlgpta.xyz/install.sh | sh` or `go install github.com/saral-gupta7/vidlet/cmd/vidlet@latest`
+    vidlet needs [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [ffmpeg](https://ffmpeg.org) on your PATH.

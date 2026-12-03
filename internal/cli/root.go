@@ -1,4 +1,4 @@
-// Package cli defines ytzap's commands. With no subcommand it launches the
+// Package cli defines vidlet's commands. With no subcommand it launches the
 // interactive TUI; subcommands expose every feature for scripting.
 package cli
 
@@ -10,10 +10,10 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/saral-gupta7/ytzap/internal/config"
-	"github.com/saral-gupta7/ytzap/internal/core"
-	"github.com/saral-gupta7/ytzap/internal/tui"
-	"github.com/saral-gupta7/ytzap/internal/ytdlp"
+	"github.com/saral-gupta7/vidlet/internal/config"
+	"github.com/saral-gupta7/vidlet/internal/core"
+	"github.com/saral-gupta7/vidlet/internal/tui"
+	"github.com/saral-gupta7/vidlet/internal/ytdlp"
 )
 
 type app struct {
@@ -36,14 +36,14 @@ func NewRoot(version string) *cobra.Command {
 	a := &app{cfg: config.Defaults(), version: version}
 
 	root := &cobra.Command{
-		Use:   "ytzap [url]",
+		Use:   "vidlet [url]",
 		Short: "A fast, minimal YouTube toolkit for your terminal",
-		Long: "ytzap grabs metadata, thumbnails, transcripts and clips from YouTube.\n\n" +
+		Long: "vidlet grabs metadata, thumbnails, transcripts and clips from YouTube.\n\n" +
 			"Run it with no arguments for the interactive UI, or pass a URL to open it directly.",
-		Example: `  ytzap
-  ytzap https://youtu.be/jNQXAC9IVRw
-  ytzap transcript dQw4w9WgXcQ --format srt > subs.srt
-  ytzap clip https://youtu.be/jNQXAC9IVRw --from 0:03 --to 0:08`,
+		Example: `  vidlet
+  vidlet https://youtu.be/jNQXAC9IVRw
+  vidlet transcript dQw4w9WgXcQ --format srt > subs.srt
+  vidlet clip https://youtu.be/jNQXAC9IVRw --from 0:03 --to 0:08`,
 		Args:          cobra.MaximumNArgs(1),
 		SilenceUsage:  true,
 		SilenceErrors: true,
@@ -95,7 +95,7 @@ func NewRoot(version string) *cobra.Command {
 
 func requireTTY() error {
 	if st, err := os.Stdout.Stat(); err == nil && st.Mode()&os.ModeCharDevice == 0 {
-		return fmt.Errorf("the interactive UI needs a terminal; use a subcommand (ytzap --help) for scripting")
+		return fmt.Errorf("the interactive UI needs a terminal; use a subcommand (vidlet --help) for scripting")
 	}
 	return nil
 }

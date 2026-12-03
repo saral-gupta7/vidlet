@@ -1,4 +1,4 @@
-// Command ytzap is a fast, minimal YouTube toolkit for the terminal.
+// Command vidlet is a fast, minimal YouTube toolkit for the terminal.
 package main
 
 import (
@@ -7,7 +7,7 @@ import (
 
 	"github.com/charmbracelet/fang"
 
-	"github.com/saral-gupta7/ytzap/internal/cli"
+	"github.com/saral-gupta7/vidlet/internal/cli"
 )
 
 // Set by the linker: -ldflags "-X main.version=v1.2.3 -X main.commit=abc123".

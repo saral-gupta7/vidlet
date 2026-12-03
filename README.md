@@ -1,6 +1,6 @@
 <div align="center">
 
-# ytzap
+# vidlet
 
 **YouTube, from your terminal.**
 
@@ -8,9 +8,9 @@ Paste a link, then copy any metadata field, preview and save the thumbnail,
 read and search the transcript, and cut a clip, all from one keyboard- and
 mouse-friendly TUI.
 
-[Website](https://ytzap-cli.vercel.app) · [Install](#install) · [Usage](#usage) · [Themes](#themes) · [Scripting](#scripting)
+[Website](https://vidlet.srlgpta.xyz) · [Install](#install) · [Usage](#usage) · [Themes](#themes) · [Scripting](#scripting)
 
-<img src="docs/screenshots/info.png" alt="ytzap info tab" width="860">
+<img src="docs/screenshots/info.png" alt="vidlet info tab" width="860">
 
 </div>
 
@@ -37,7 +37,7 @@ mouse-friendly TUI.
 
 ## Install
 
-ytzap drives [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [ffmpeg](https://ffmpeg.org), so install those first:
+vidlet drives [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [ffmpeg](https://ffmpeg.org), so install those first:
 
 ```sh
 brew install yt-dlp ffmpeg deno     # deno is the JS runtime yt-dlp uses for YouTube
@@ -47,22 +47,22 @@ Then pick one:
 
 ```sh
 # Go (1.26+)
-go install github.com/saral-gupta7/ytzap/cmd/ytzap@latest
+go install github.com/saral-gupta7/vidlet/cmd/vidlet@latest
 
 # Script: macOS / Linux, latest release binary into ~/.local/bin
-curl -fsSL https://ytzap-cli.vercel.app/install.sh | sh
+curl -fsSL https://vidlet.srlgpta.xyz/install.sh | sh
 
 # Or download an archive for macOS, Linux or Windows:
-# https://github.com/saral-gupta7/ytzap/releases
+# https://github.com/saral-gupta7/vidlet/releases
 ```
 
-Check everything is wired up with `ytzap doctor`.
+Check everything is wired up with `vidlet doctor`.
 
 ## Usage
 
 ```sh
-ytzap                                  # open the app
-ytzap https://youtu.be/dQw4w9WgXcQ     # jump straight to a video
+vidlet                                  # open the app
+vidlet https://youtu.be/dQw4w9WgXcQ     # jump straight to a video
 ```
 
 | Key | Action |
@@ -80,39 +80,39 @@ ytzap https://youtu.be/dQw4w9WgXcQ     # jump straight to a video
 ## Themes
 
 ```sh
-ytzap themes                 # list them with swatches
-ytzap themes tokyo-night     # make it the default
-ytzap --theme catppuccin     # just this once
+vidlet themes                 # list them with swatches
+vidlet themes tokyo-night     # make it the default
+vidlet --theme catppuccin     # just this once
 ```
 
-Or press `ctrl+t` in the app. The choice is saved in `~/.config/ytzap/config.json`.
+Or press `ctrl+t` in the app. The choice is saved in `~/.config/vidlet/config.json`.
 
 <img src="docs/screenshots/theme-tokyo-night.png" alt="tokyo-night theme" width="860">
 
 ## Scripting
 
 ```sh
-ytzap info URL [--json | --save]
-ytzap thumb URL [--size maxres|sd|hq|mq]
-ytzap transcript URL [--lang en] [--auto] [--format txt|srt|vtt|json] [-t] [--out file|.] [--list]
-ytzap clip URL --from 1:20 --to 1:45 [--format mp4|mp3|m4a] [--quality 720] [--precise]
-ytzap dl URL --format mp3            # whole video (a clip with no range)
+vidlet info URL [--json | --save]
+vidlet thumb URL [--size maxres|sd|hq|mq]
+vidlet transcript URL [--lang en] [--auto] [--format txt|srt|vtt|json] [-t] [--out file|.] [--list]
+vidlet clip URL --from 1:20 --to 1:45 [--format mp4|mp3|m4a] [--quality 720] [--precise]
+vidlet dl URL --format mp3            # whole video (a clip with no range)
 ```
 
 Timestamps accept `90`, `1:30`, `1:02:03.5` or `1m30s`. Output goes to stdout where
-it makes sense (`ytzap transcript URL -f srt > subs.srt`), and progress goes to stderr.
+it makes sense (`vidlet transcript URL -f srt > subs.srt`), and progress goes to stderr.
 
 ## Configuration
 
 | Flag | Env | Default |
 | --- | --- | --- |
-| `-o, --output` | `YTZAP_OUTPUT` | `~/Downloads/ytzap` |
-| `--theme` | `YTZAP_THEME` | `ember` |
-| `--images` | `YTZAP_IMAGES` | `auto` (kitty protocol on kitty/Ghostty, else blocks) |
-| `--cookies-from-browser` | `YTZAP_COOKIES_FROM_BROWSER` | — |
-| `--cookies` | `YTZAP_COOKIES` | — |
-| `--yt-dlp` / `--ffmpeg` | `YTZAP_YTDLP` / `YTZAP_FFMPEG` | from `PATH` |
-| — | `YTZAP_YTDLP_ARGS` | extra arguments passed to yt-dlp |
+| `-o, --output` | `VIDLET_OUTPUT` | `~/Downloads/vidlet` |
+| `--theme` | `VIDLET_THEME` | `ember` |
+| `--images` | `VIDLET_IMAGES` | `auto` (kitty protocol on kitty/Ghostty, else blocks) |
+| `--cookies-from-browser` | `VIDLET_COOKIES_FROM_BROWSER` | — |
+| `--cookies` | `VIDLET_COOKIES` | — |
+| `--yt-dlp` / `--ffmpeg` | `VIDLET_YTDLP` / `VIDLET_FFMPEG` | from `PATH` |
+| — | `VIDLET_YTDLP_ARGS` | extra arguments passed to yt-dlp |
 
 **Troubleshooting**
 - *"Sign in to confirm you're not a bot"*, age-restricted or members-only videos: add `--cookies-from-browser chrome` (or firefox, safari…).
@@ -123,7 +123,7 @@ it makes sense (`ytzap transcript URL -f srt > subs.srt`), and progress goes to 
 ## How it works
 
 ```
-cmd/ytzap            entry point (fang + cobra)
+cmd/vidlet            entry point (fang + cobra)
 internal/cli         subcommands; no args → TUI
 internal/tui         Bubble Tea v2 app: screens, tabs, themes, mouse zones, images
 internal/core        domain layer: video model, cache, thumbnails, transcripts, downloads
@@ -145,7 +145,7 @@ Built with [Bubble Tea](https://github.com/charmbracelet/bubbletea), [Bubbles](h
 ## Development
 
 ```sh
-make build             # ./bin/ytzap
+make build             # ./bin/vidlet
 make test              # unit + render tests (offline)
 make test-integration  # real YouTube round-trip
 make lint
@@ -156,4 +156,4 @@ Releases are cut by pushing a `v*` tag; GoReleaser builds binaries for macOS, Li
 
 ## License
 
-[MIT](LICENSE). ytzap is a personal tool: respect YouTube's Terms of Service and creators' rights.
+[MIT](LICENSE). vidlet is a personal tool: respect YouTube's Terms of Service and creators' rights.

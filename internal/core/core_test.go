@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/saral-gupta7/ytzap/internal/ytdlp"
+	"github.com/saral-gupta7/vidlet/internal/ytdlp"
 )
 
 func TestBuildArgsClip(t *testing.T) {

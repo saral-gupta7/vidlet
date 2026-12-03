@@ -55,7 +55,7 @@ func (e *Error) Error() string { return e.Msg }
 func (e *Error) Hint() string {
 	switch e.Kind {
 	case KindAgeRestricted, KindPrivate, KindBotCheck:
-		return "pass your browser cookies: --cookies-from-browser chrome (or set YTZAP_COOKIES_FROM_BROWSER)"
+		return "pass your browser cookies: --cookies-from-browser chrome (or set VIDLET_COOKIES_FROM_BROWSER)"
 	case KindNetwork:
 		return "check your connection and try again"
 	case KindUnknown:
@@ -165,9 +165,9 @@ const (
 )
 
 const (
-	markDL   = "__YTZAP_DL__ "
-	markPP   = "__YTZAP_PP__ "
-	markFile = "__YTZAP_FILE__ "
+	markDL   = "__VIDLET_DL__ "
+	markPP   = "__VIDLET_PP__ "
+	markFile = "__VIDLET_FILE__ "
 )
 
 // Download runs yt-dlp with args (format selection, output template, url…)
@@ -306,7 +306,7 @@ func (c *Client) wrapErr(ctx context.Context, runErr error, stderr string) error
 	}
 	var execErr *exec.Error
 	if errors.As(runErr, &execErr) {
-		return fmt.Errorf("yt-dlp not found (%s): install it with `brew install yt-dlp` or set YTZAP_YTDLP", c.Bin)
+		return fmt.Errorf("yt-dlp not found (%s): install it with `brew install yt-dlp` or set VIDLET_YTDLP", c.Bin)
 	}
 	msg := lastErrorLine(stderr)
 	if msg == "" {

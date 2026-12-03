@@ -1,7 +1,7 @@
 (() => {
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => document.querySelectorAll(s);
-  const DL = "https://github.com/saral-gupta7/ytzap/releases/latest/download/";
+  const DL = "https://github.com/saral-gupta7/vidlet/releases/latest/download/";
 
   // copy buttons
   $$(".copy").forEach((btn) => btn.addEventListener("click", async () => {
@@ -21,9 +21,9 @@
 
   // download: best guess for this OS
   const ua = navigator.userAgent;
-  const pick = /Windows/.test(ua) ? ["Windows", "ytzap_windows_amd64.zip"]
-    : /Mac/.test(ua) ? ["macOS", "ytzap_darwin_arm64.tar.gz"]
-    : /Linux|X11/.test(ua) && !/Android/.test(ua) ? ["Linux", "ytzap_linux_amd64.tar.gz"] : null;
+  const pick = /Windows/.test(ua) ? ["Windows", "vidlet_windows_amd64.zip"]
+    : /Mac/.test(ua) ? ["macOS", "vidlet_darwin_arm64.tar.gz"]
+    : /Linux|X11/.test(ua) && !/Android/.test(ua) ? ["Linux", "vidlet_linux_amd64.tar.gz"] : null;
   if (pick) {
     $("#download").href = DL + pick[1];
     $("#download-label").textContent = `Download for ${pick[0]}`;

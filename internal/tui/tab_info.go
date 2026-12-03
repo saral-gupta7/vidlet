@@ -13,8 +13,8 @@ import (
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
 
-	"github.com/saral-gupta7/ytzap/internal/core"
-	"github.com/saral-gupta7/ytzap/internal/timecode"
+	"github.com/saral-gupta7/vidlet/internal/core"
+	"github.com/saral-gupta7/vidlet/internal/timecode"
 )
 
 // infoField is one copyable piece of metadata.

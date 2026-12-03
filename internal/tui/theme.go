@@ -36,7 +36,7 @@ func withAccents(base Palette, a, a2, a3 string) Palette {
 
 // Themes is the theme registry. "ember" is the default.
 var Themes = map[string]ThemeDef{
-	"ember": {Name: "ember", Description: "coral → amber, the ytzap default",
+	"ember": {Name: "ember", Description: "coral → amber, the vidlet default",
 		Dark:  withAccents(neutralDark, "#FF4D6D", "#FF9F45", "#A78BFA"),
 		Light: withAccents(neutralLight, "#E8325A", "#E8701A", "#6D4AE0")},
 	"tokyo-night": {Name: "tokyo-night", Description: "neon blues of a Tokyo night",

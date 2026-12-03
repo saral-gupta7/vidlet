@@ -11,7 +11,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/saral-gupta7/ytzap/internal/timecode"
+	"github.com/saral-gupta7/vidlet/internal/timecode"
 )
 
 // Segment is one caption cue.

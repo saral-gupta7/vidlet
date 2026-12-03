@@ -12,9 +12,9 @@ import (
 	"charm.land/lipgloss/v2"
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/saral-gupta7/ytzap/internal/core"
-	"github.com/saral-gupta7/ytzap/internal/transcript"
-	"github.com/saral-gupta7/ytzap/internal/ytdlp"
+	"github.com/saral-gupta7/vidlet/internal/core"
+	"github.com/saral-gupta7/vidlet/internal/transcript"
+	"github.com/saral-gupta7/vidlet/internal/ytdlp"
 )
 
 func fakeVideo() *core.Video {
@@ -45,7 +45,7 @@ func TestRenderAllScreens(t *testing.T) {
 			mode = ImagesKitty
 		}
 		m := newModel(ctx, cancel, core.NewService(&ytdlp.Client{Bin: "false"}),
-			Options{OutDir: "/tmp/ytzap-test", Theme: themes[n%len(themes)], Images: mode})
+			Options{OutDir: "/tmp/vidlet-test", Theme: themes[n%len(themes)], Images: mode})
 		m.Update(tea.WindowSizeMsg{Width: w, Height: h})
 		check(t, "home", m, w, h)
 

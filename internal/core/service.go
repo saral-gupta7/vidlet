@@ -14,15 +14,15 @@ import (
 	"sync"
 	"time"
 
-	"github.com/saral-gupta7/ytzap/internal/transcript"
-	"github.com/saral-gupta7/ytzap/internal/youtube"
-	"github.com/saral-gupta7/ytzap/internal/ytdlp"
+	"github.com/saral-gupta7/vidlet/internal/transcript"
+	"github.com/saral-gupta7/vidlet/internal/youtube"
+	"github.com/saral-gupta7/vidlet/internal/ytdlp"
 )
 
 // ErrThumbnailMissing means YouTube has no thumbnail at the requested size.
 var ErrThumbnailMissing = errors.New("thumbnail not available at this size")
 
-// Service implements every ytzap feature. It is safe for concurrent use.
+// Service implements every vidlet feature. It is safe for concurrent use.
 type Service struct {
 	dl   *ytdlp.Client
 	http *http.Client
@@ -245,7 +245,7 @@ func (s *Service) fetchParse(ctx context.Context, url, kind string) ([]transcrip
 }
 
 func (s *Service) captionsViaYtDlp(ctx context.Context, v *Video, track CaptionTrack) ([]transcript.Segment, error) {
-	dir, err := os.MkdirTemp("", "ytzap-subs-")
+	dir, err := os.MkdirTemp("", "vidlet-subs-")
 	if err != nil {
 		return nil, err
 	}
@@ -275,7 +275,7 @@ func (s *Service) get(ctx context.Context, url string) ([]byte, int, error) {
 	if err != nil {
 		return nil, 0, err
 	}
-	req.Header.Set("User-Agent", "Mozilla/5.0 (compatible; ytzap)")
+	req.Header.Set("User-Agent", "Mozilla/5.0 (compatible; vidlet)")
 	resp, err := s.http.Do(req)
 	if err != nil {
 		return nil, 0, err
