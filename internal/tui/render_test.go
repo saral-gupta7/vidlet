@@ -2,8 +2,8 @@ package tui
 
 import (
 	"context"
-	"image"
 	"errors"
+	"image"
 	"strings"
 	"testing"
 	"time"
@@ -71,7 +71,6 @@ func TestRenderAllScreens(t *testing.T) {
 			m.video.setTab(i)
 			check(t, m.video.tabs[i].Title(), m, w, h)
 		}
-		// Thumbnail with a decoded image in both render modes.
 		img := image.NewRGBA(image.Rect(0, 0, 480, 360))
 		m.video.setTab(1)
 		m.Update(thumbFetchedMsg{videoID: v.ID, key: core.ThumbnailVariants[0].Key, data: []byte{1}, img: img})

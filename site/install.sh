@@ -1,6 +1,4 @@
 #!/bin/sh
-# vidlet installer: downloads the latest release binary for this machine.
-#   curl -fsSL https://vidlet.srlgpta.xyz/install.sh | sh
 # Options (env): VIDLET_VERSION=v0.2.0  VIDLET_INSTALL_DIR=/usr/local/bin
 set -eu
 

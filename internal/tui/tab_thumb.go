@@ -82,7 +82,6 @@ func (t *thumbTab) variant() core.ThumbnailVariant { return core.ThumbnailVarian
 
 func (t *thumbTab) Activate() tea.Cmd { return tea.Batch(t.fetch(t.variant()), t.syncImage()) }
 
-// previewBox is the cell area available for the image.
 func (t *thumbTab) previewBox() (int, int) {
 	return max(4, t.width-thumbListW-2), max(2, t.height-1)
 }

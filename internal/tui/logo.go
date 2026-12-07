@@ -17,7 +17,6 @@ var glyphs = map[rune][5]string{
 	't': {"xxx", ".x.", ".x.", ".x.", ".x."},
 }
 
-// Logo renders the gradient "vidlet" wordmark.
 func (t Theme) Logo() string {
 	const word = "vidlet"
 	const rows = 6 // 5 pixel rows padded to an even count

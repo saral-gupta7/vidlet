@@ -19,7 +19,6 @@ import (
 	"github.com/saral-gupta7/vidlet/internal/ytdlp"
 )
 
-// ErrThumbnailMissing means YouTube has no thumbnail at the requested size.
 var ErrThumbnailMissing = errors.New("thumbnail not available at this size")
 
 // Service implements every vidlet feature. It is safe for concurrent use.
@@ -39,7 +38,6 @@ type call struct {
 	err  error
 }
 
-// NewService returns a Service backed by the given yt-dlp client.
 func NewService(dl *ytdlp.Client) *Service {
 	return &Service{
 		dl:          dl,
@@ -50,7 +48,6 @@ func NewService(dl *ytdlp.Client) *Service {
 	}
 }
 
-// YtDlp exposes the underlying client (for diagnostics).
 func (s *Service) YtDlp() *ytdlp.Client { return s.dl }
 
 // Resolve parses a URL/ID and fetches the video's metadata. Results are
@@ -95,9 +92,6 @@ func (s *Service) Resolve(ctx context.Context, input string) (*Video, error) {
 	return c.v, c.err
 }
 
-// ---- thumbnails ---------------------------------------------------------------
-
-// Thumbnail downloads the JPEG bytes for a thumbnail variant.
 func (s *Service) Thumbnail(ctx context.Context, id string, t ThumbnailVariant) ([]byte, error) {
 	data, status, err := s.get(ctx, t.URL(id))
 	if err != nil {
@@ -136,9 +130,6 @@ func (s *Service) SaveThumbnail(ctx context.Context, v *Video, t ThumbnailVarian
 	return "", t, ErrThumbnailMissing
 }
 
-// ---- metadata ---------------------------------------------------------------
-
-// SaveMetadata writes yt-dlp's full JSON for v into dir.
 func (s *Service) SaveMetadata(v *Video, dir string) (string, error) {
 	var buf bytes.Buffer
 	if err := indentJSON(&buf, v.Raw); err != nil {
@@ -146,8 +137,6 @@ func (s *Service) SaveMetadata(v *Video, dir string) (string, error) {
 	}
 	return WriteFile(dir, SafeName(v.Title)+" ["+v.ID+"].info.json", buf.Bytes())
 }
-
-// ---- transcripts ---------------------------------------------------------------
 
 // Transcript fetches and parses a caption track. Caption URLs are fetched
 // directly (fast); if that fails, yt-dlp is asked to write the subtitles.
@@ -267,8 +256,6 @@ func parseCaptions(data []byte, kind string) ([]transcript.Segment, error) {
 	}
 	return transcript.ParseVTT(data)
 }
-
-// ---- http ---------------------------------------------------------------------
 
 func (s *Service) get(ctx context.Context, url string) ([]byte, int, error) {
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)

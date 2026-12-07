@@ -40,7 +40,6 @@ hello<00:00:00.480><c> world</c><00:00:00.880><c> this</c>
 00:00:02.869 --> 00:00:02.879 align:start position:0%
 hello world this
 
-
 00:00:02.879 --> 00:00:05.110 align:start position:0%
 hello world this
 is<00:00:03.120><c> a</c><00:00:03.360><c> test</c>

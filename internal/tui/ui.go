@@ -9,8 +9,6 @@ import (
 	zone "github.com/lrstanley/bubblezone/v2"
 )
 
-// ---- mouse zones -------------------------------------------------------------------
-//
 // Clickable regions are wrapped with bubblezone markers while rendering; the
 // root view strips them with zone.Scan and remembers their screen positions.
 
@@ -23,7 +21,6 @@ func enableZones() {
 	}
 }
 
-// mark makes s clickable under id.
 func mark(id, s string) string {
 	if !zonesOn {
 		return s
@@ -38,13 +35,11 @@ func scanZones(s string) string {
 	return zone.Scan(s)
 }
 
-// isClick reports whether msg is a left click.
 func isClick(msg tea.Msg) (tea.MouseClickMsg, bool) {
 	c, ok := msg.(tea.MouseClickMsg)
 	return c, ok && c.Button == tea.MouseLeft
 }
 
-// hit reports whether the mouse event happened inside zone id.
 func hit(msg tea.MouseMsg, id string) bool {
 	if !zonesOn {
 		return false
@@ -64,9 +59,6 @@ func hitAny(msg tea.MouseMsg, ids ...string) (string, bool) {
 	return "", false
 }
 
-// ---- buttons ---------------------------------------------------------------------
-
-// button renders a clickable pill. Primary buttons use the accent color.
 func button(th *Theme, id, label string, primary bool) string {
 	st := th.Button
 	if primary {
@@ -75,10 +67,7 @@ func button(th *Theme, id, label string, primary bool) string {
 	return mark(id, st.Render(label))
 }
 
-// buttonRow joins buttons with a gap.
 func buttonRow(btns ...string) string { return strings.Join(btns, " ") }
-
-// ---- clipboard -------------------------------------------------------------------
 
 type copiedMsg struct {
 	key  string

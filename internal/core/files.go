@@ -13,7 +13,6 @@ import (
 	"unicode"
 )
 
-// SafeName makes s usable as a file name on every major OS.
 func SafeName(s string) string {
 	var b strings.Builder
 	for _, r := range s {
@@ -34,7 +33,6 @@ func SafeName(s string) string {
 	return out
 }
 
-// WriteFile writes data to dir/name, creating dir as needed.
 func WriteFile(dir, name string, data []byte) (string, error) {
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return "", fmt.Errorf("create output folder: %w", err)
@@ -56,7 +54,6 @@ func indentJSON(w io.Writer, raw []byte) error {
 	return err
 }
 
-// Open opens a file or URL with the OS default handler.
 func Open(target string) error {
 	var cmd *exec.Cmd
 	switch runtime.GOOS {
@@ -78,7 +75,6 @@ func Reveal(path string) error {
 	return Open(filepath.Dir(path))
 }
 
-// HumanBytes formats a byte count.
 func HumanBytes(n int64) string {
 	const unit = 1024
 	if n < unit {
@@ -92,7 +88,6 @@ func HumanBytes(n int64) string {
 	return fmt.Sprintf("%.1f %ciB", float64(n)/float64(div), "KMGTPE"[exp])
 }
 
-// HumanCount formats 1234567 as "1.2M".
 func HumanCount(n int64) string {
 	switch {
 	case n >= 1_000_000_000:
@@ -107,7 +102,6 @@ func HumanCount(n int64) string {
 
 func trimZero(s string) string { return strings.TrimSuffix(s, ".0") }
 
-// Grouped formats 1234567 as "1,234,567".
 func Grouped(n int64) string {
 	s := fmt.Sprintf("%d", n)
 	neg := strings.HasPrefix(s, "-")

@@ -1,5 +1,3 @@
-// Package cli defines vidlet's commands. With no subcommand it launches the
-// interactive TUI; subcommands expose every feature for scripting.
 package cli
 
 import (
@@ -31,7 +29,6 @@ func (a *app) service() *core.Service {
 	})
 }
 
-// NewRoot builds the command tree.
 func NewRoot(version string) *cobra.Command {
 	a := &app{cfg: config.Defaults(), version: version}
 
@@ -100,7 +97,6 @@ func requireTTY() error {
 	return nil
 }
 
-// ctx returns the command's context (cancelled on ^C by fang).
 func ctx(cmd *cobra.Command) context.Context {
 	if c := cmd.Context(); c != nil {
 		return c

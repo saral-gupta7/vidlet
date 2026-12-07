@@ -33,7 +33,6 @@ type Info struct {
 	AspectRatio          float64                     `json:"aspect_ratio"`
 }
 
-// Thumbnail is one thumbnail candidate.
 type Thumbnail struct {
 	ID     string `json:"id"`
 	URL    string `json:"url"`
@@ -41,14 +40,12 @@ type Thumbnail struct {
 	Height int    `json:"height"`
 }
 
-// Chapter is a video chapter.
 type Chapter struct {
 	Title     string  `json:"title"`
 	StartTime float64 `json:"start_time"`
 	EndTime   float64 `json:"end_time"`
 }
 
-// SubtitleFormat is one downloadable representation of a caption track.
 type SubtitleFormat struct {
 	Ext      string `json:"ext"`
 	URL      string `json:"url"`
@@ -56,7 +53,6 @@ type SubtitleFormat struct {
 	Protocol string `json:"protocol"`
 }
 
-// Format is a media format.
 type Format struct {
 	FormatID       string  `json:"format_id"`
 	Ext            string  `json:"ext"`
@@ -73,8 +69,6 @@ type Format struct {
 	DynamicRange   string  `json:"dynamic_range"`
 }
 
-// HasVideo reports whether the format carries a video stream.
 func (f Format) HasVideo() bool { return f.VCodec != "" && f.VCodec != "none" }
 
-// HasAudio reports whether the format carries an audio stream.
 func (f Format) HasAudio() bool { return f.ACodec != "" && f.ACodec != "none" }

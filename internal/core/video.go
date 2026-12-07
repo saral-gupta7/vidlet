@@ -1,6 +1,3 @@
-// Package core is vidlet's domain layer: it turns yt-dlp output into a clean
-// Video model and implements every feature (metadata, thumbnails, transcripts,
-// downloads) independent of any UI.
 package core
 
 import (
@@ -14,7 +11,6 @@ import (
 	"github.com/saral-gupta7/vidlet/internal/ytdlp"
 )
 
-// Video is the resolved, UI-friendly view of a YouTube video.
 type Video struct {
 	ID          string
 	Title       string
@@ -42,14 +38,12 @@ type Video struct {
 	Raw []byte
 }
 
-// Chapter is a titled time range.
 type Chapter struct {
 	Title string
 	Start float64
 	End   float64
 }
 
-// CaptionTrack is a selectable transcript source.
 type CaptionTrack struct {
 	Lang    string
 	Name    string
@@ -57,7 +51,6 @@ type CaptionTrack struct {
 	formats []ytdlp.SubtitleFormat
 }
 
-// Label is a human description such as "English · auto".
 func (t CaptionTrack) Label() string {
 	name := strings.TrimSuffix(t.Name, " (Original)")
 	if name == "" {
@@ -81,7 +74,6 @@ func languageName(code string) string {
 	return code
 }
 
-// Key uniquely identifies the track.
 func (t CaptionTrack) Key() string {
 	if t.Auto {
 		return "auto:" + t.Lang
@@ -89,7 +81,6 @@ func (t CaptionTrack) Key() string {
 	return t.Lang
 }
 
-// IsLive reports whether the video is currently streaming.
 func (v *Video) IsLive() bool { return v.LiveStatus == "is_live" || v.LiveStatus == "is_upcoming" }
 
 // DefaultCaption picks the most useful caption track, or -1 if there are none.
@@ -249,13 +240,10 @@ func firstNonEmpty(xs ...string) string {
 	return ""
 }
 
-// ---- thumbnails ---------------------------------------------------------------
-
-// ThumbnailVariant is one of YouTube's standard thumbnail renditions.
 type ThumbnailVariant struct {
-	Key    string // e.g. "maxres"
+	Key    string
 	Label  string
-	File   string // e.g. "maxresdefault"
+	File   string
 	Width  int
 	Height int
 }
@@ -268,7 +256,6 @@ var ThumbnailVariants = []ThumbnailVariant{
 	{Key: "mq", Label: "Medium", File: "mqdefault", Width: 320, Height: 180},
 }
 
-// FindThumbnailVariant looks a variant up by key.
 func FindThumbnailVariant(key string) (ThumbnailVariant, bool) {
 	for _, t := range ThumbnailVariants {
 		if strings.EqualFold(t.Key, key) {
@@ -278,7 +265,6 @@ func FindThumbnailVariant(key string) (ThumbnailVariant, bool) {
 	return ThumbnailVariant{}, false
 }
 
-// URL returns the image URL for video id.
 func (t ThumbnailVariant) URL(id string) string {
 	return "https://i.ytimg.com/vi/" + id + "/" + t.File + ".jpg"
 }

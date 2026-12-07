@@ -8,7 +8,6 @@ import (
 	"strings"
 )
 
-// Config holds runtime settings.
 type Config struct {
 	OutDir             string
 	YtDlp              string
@@ -20,7 +19,6 @@ type Config struct {
 	Images             string // auto | kitty | blocks
 }
 
-// Environment variable names.
 const (
 	EnvOutDir   = "VIDLET_OUTPUT"
 	EnvYtDlp    = "VIDLET_YTDLP"
@@ -64,7 +62,6 @@ func DefaultOutDir() string {
 	return filepath.Join(home, "vidlet")
 }
 
-// ExpandHome turns a leading ~ into the home directory and makes p absolute.
 func ExpandHome(p string) string {
 	if p == "~" || strings.HasPrefix(p, "~/") {
 		if home, err := os.UserHomeDir(); err == nil {

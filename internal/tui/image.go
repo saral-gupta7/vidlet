@@ -4,7 +4,7 @@ import (
 	"bytes"
 	"fmt"
 	"image"
-	_ "image/jpeg" // thumbnail decoding
+	_ "image/jpeg"
 	_ "image/png"
 	"os"
 	"strings"
@@ -13,7 +13,6 @@ import (
 	"golang.org/x/image/draw"
 )
 
-// ImageMode selects how images are drawn in the terminal.
 type ImageMode string
 
 const (
@@ -49,7 +48,6 @@ func ResolveImageMode(m string) ImageMode {
 	return ImagesBlocks
 }
 
-// decodeImage decodes JPEG/PNG bytes.
 func decodeImage(data []byte) (image.Image, error) {
 	img, _, err := image.Decode(bytes.NewReader(data))
 	return img, err
@@ -58,8 +56,6 @@ func decodeImage(data []byte) (image.Image, error) {
 // cellAspect is the assumed height/width ratio of a terminal cell.
 const cellAspect = 2.1
 
-// fitCells returns the cell box (cols×rows) that fits img inside maxCols×maxRows
-// while preserving its aspect ratio.
 func fitCells(img image.Image, maxCols, maxRows int) (cols, rows int) {
 	b := img.Bounds()
 	if b.Dx() == 0 || b.Dy() == 0 || maxCols < 1 || maxRows < 1 {
@@ -74,8 +70,6 @@ func fitCells(img image.Image, maxCols, maxRows int) (cols, rows int) {
 	}
 	return max(1, min(cols, maxCols)), max(1, rows)
 }
-
-// ---- half blocks ---------------------------------------------------------------
 
 // renderBlocks draws img with upper-half blocks: each cell shows two vertically
 // stacked pixels (fg = top, bg = bottom). The image is resampled with
@@ -126,8 +120,6 @@ func renderBlocks(img image.Image, maxCols, maxRows int) string {
 	return sb.String()
 }
 
-// ---- kitty graphics --------------------------------------------------------------
-
 // kittyUpload returns the escape sequence that transmits img as image id and
 // creates a virtual placement of cols×rows cells for Unicode placeholders.
 // The image is pre-scaled so we never ship more pixels than the box can show.
@@ -157,7 +149,6 @@ func kittyUpload(id int, img image.Image, cols, rows int) (string, error) {
 	return buf.String(), err
 }
 
-// kittyDelete frees an uploaded image in the terminal.
 func kittyDelete(id int) string {
 	return fmt.Sprintf("\x1b_Ga=d,d=I,i=%d,q=2\x1b\\", id)
 }
@@ -182,8 +173,6 @@ func kittyPlaceholders(id, cols, rows int) string {
 	}
 	return sb.String()
 }
-
-// ---- upload bookkeeping ------------------------------------------------------------
 
 // imageCache tracks which images have been uploaded to the terminal (and at
 // what size) so each is sent once, and freed on exit.

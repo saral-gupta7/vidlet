@@ -8,22 +8,19 @@ import (
 	"charm.land/lipgloss/v2"
 )
 
-// Palette is the raw color set of a theme for one background (dark or light).
 type Palette struct {
 	Accent, Accent2, Accent3 string // primary, gradient end, section headings
 	Fg, Muted, Faint, Border string
 	Success, Error, Warn     string
-	Selected                 string // background of selected rows
+	Selected                 string
 }
 
-// ThemeDef is a named theme with dark- and light-background palettes.
 type ThemeDef struct {
 	Name        string
 	Description string
 	Dark, Light Palette
 }
 
-// Neutral bases shared by most themes.
 var (
 	neutralDark  = Palette{Fg: "#ECECF1", Muted: "#9A9AA5", Faint: "#5C5C66", Border: "#34343E", Success: "#4ADE80", Error: "#F87171", Warn: "#FBBF24", Selected: "#1E1E26"}
 	neutralLight = Palette{Fg: "#1E1E24", Muted: "#6B6B76", Faint: "#A8A8B3", Border: "#D9D9E0", Success: "#16A34A", Error: "#DC2626", Warn: "#B45309", Selected: "#EEEEF3"}
@@ -34,7 +31,6 @@ func withAccents(base Palette, a, a2, a3 string) Palette {
 	return base
 }
 
-// Themes is the theme registry. "ember" is the default.
 var Themes = map[string]ThemeDef{
 	"ember": {Name: "ember", Description: "coral → amber, the vidlet default",
 		Dark:  withAccents(neutralDark, "#FF4D6D", "#FF9F45", "#A78BFA"),
@@ -77,7 +73,6 @@ var Themes = map[string]ThemeDef{
 		Light: withAccents(Palette{Fg: "#111111", Muted: "#555555", Faint: "#A5A5A5", Border: "#DADADA", Success: "#111111", Error: "#000000", Warn: "#333333", Selected: "#EFEFEF"}, "#000000", "#6B6B6B", "#2A2A2A")},
 }
 
-// DefaultTheme is used when nothing is configured.
 const DefaultTheme = "ember"
 
 // ThemeNames returns theme names, default first then alphabetical.
@@ -98,8 +93,6 @@ func LookupTheme(name string) (ThemeDef, bool) {
 	return d, ok
 }
 
-// Theme holds every color and style used by the UI. It is rebuilt when the
-// theme changes or the terminal reports its background color.
 type Theme struct {
 	Name   string
 	IsDark bool
@@ -199,7 +192,6 @@ func isLight(hex string) bool {
 	return (299*r+587*g+114*b)/1000 > 150
 }
 
-// Gradient colors each rune of s along the accent gradient.
 func (t Theme) Gradient(s string, bold bool) string {
 	runes := []rune(s)
 	if len(runes) == 0 {
@@ -213,7 +205,6 @@ func (t Theme) Gradient(s string, bold bool) string {
 	return b.String()
 }
 
-// Swatch renders a small preview of the theme's colors.
 func (t Theme) Swatch() string {
 	var b strings.Builder
 	for _, c := range []color.Color{t.Accent, t.Accent2, t.Accent3, t.Success, t.Warn, t.Error} {

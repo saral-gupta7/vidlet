@@ -16,16 +16,14 @@ import (
 	"github.com/saral-gupta7/vidlet/internal/core"
 )
 
-// Options configures the TUI.
 type Options struct {
 	OutDir  string
-	Initial string // URL or ID to open immediately
+	Initial string
 	Version string
-	Theme   string    // theme name (see Themes)
-	Images  ImageMode // resolved image mode (kitty or blocks)
+	Theme   string
+	Images  ImageMode
 }
 
-// shared is the state every screen and tab can read.
 type shared struct {
 	ctx    context.Context
 	svc    *core.Service
@@ -34,8 +32,6 @@ type shared struct {
 	jobs   *jobList
 	images *imageCache
 }
-
-// ---- messages -------------------------------------------------------------------
 
 type toastKind int
 
@@ -65,8 +61,6 @@ type resolvedMsg struct {
 	video *core.Video
 	err   error
 }
-
-// ---- keys -------------------------------------------------------------------------
 
 type globalKeys struct {
 	Quit, Back, NextTab, PrevTab, Help key.Binding
@@ -104,8 +98,6 @@ func scrollKeys() viewport.KeyMap {
 	}
 }
 
-// ---- helpers ------------------------------------------------------------------------
-
 func errText(err error) string {
 	if err == nil {
 		return ""
@@ -117,7 +109,6 @@ func errText(err error) string {
 	return msg
 }
 
-// prettyPath shortens the home directory to ~.
 func prettyPath(p string) string {
 	if home, err := os.UserHomeDir(); err == nil && strings.HasPrefix(p, home) {
 		return "~" + strings.TrimPrefix(p, home)

@@ -29,7 +29,6 @@ button { font: inherit; color: inherit; }
 
 .wrap { width: min(var(--w), 100% - 40px); margin-inline: auto; position: relative; }
 
-/* Vertical hairlines framing the column, blueprint style. */
 .rails {
   position: fixed; inset: 0; pointer-events: none; z-index: 0;
   width: min(var(--w) + 48px, 100% - 16px); margin-inline: auto;
@@ -38,14 +37,12 @@ button { font: inherit; color: inherit; }
 main, .top, .foot { position: relative; z-index: 1; }
 main > section { border-top: 1px solid var(--line); }
 main > section::before {
-  /* full-bleed horizontal rule + corner ticks */
   content: ""; position: absolute; top: -1px; left: 50%; width: 100vw; transform: translateX(-50%);
   border-top: 1px solid var(--line); pointer-events: none;
 }
 main > section.hero { border-top: 0; }
 main > section.hero::before { display: none; }
 
-/* ---- top bar ---- */
 .top { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(10px); background: #09090bcc; border-bottom: 1px solid var(--line); }
 .bar { display: flex; align-items: center; justify-content: space-between; height: 52px; }
 .logo { display: flex; align-items: center; gap: 9px; font: 500 14px var(--mono); letter-spacing: -.01em; }
@@ -56,7 +53,6 @@ main > section.hero::before { display: none; }
 .top nav a:hover { color: var(--text); background: var(--raise); }
 .top .gh { display: grid; place-items: center; padding: 6px 8px; }
 
-/* ---- hero ---- */
 .hero { padding: 76px 0 40px; }
 .eyebrow { display: flex; align-items: center; gap: 8px; margin: 0 0 22px; font: 12px var(--mono); color: var(--mute); }
 .pulse { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px #ff4d6d22; }
@@ -97,7 +93,6 @@ h1 { margin: 0; font: 600 clamp(34px, 6.2vw, 58px)/1.02 var(--sans); letter-spac
 .fine a { color: var(--dim); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
 .fine a:hover { color: var(--text); }
 
-/* ---- demo window ---- */
 .demo { padding: 40px 0 34px; }
 .window { border: 1px solid var(--line-2); border-radius: 12px; overflow: hidden; background: var(--term-bg); box-shadow: 0 1px 0 #ffffff0a inset, 0 30px 80px -40px #000; }
 .chrome { display: flex; align-items: center; justify-content: space-between; height: 40px; padding: 0 12px; border-bottom: 1px solid var(--line); background: var(--panel); }
@@ -122,7 +117,6 @@ h1 { margin: 0; font: 600 clamp(34px, 6.2vw, 58px)/1.02 var(--sans); letter-spac
 .term .ln { height: 18px; }
 .term .blk { display: inline-block; width: 1ch; height: 18px; vertical-align: top; }
 
-/* ---- spec sections ---- */
 .spec { display: grid; grid-template-columns: 180px 1fr; gap: 0 24px; padding: 34px 0; }
 .label { margin: 0; font: 12px/24px var(--mono); color: var(--mute); text-transform: uppercase; letter-spacing: .06em; }
 .rows { margin: 0; }
@@ -147,7 +141,6 @@ kbd {
 }
 .cli pre i { font-style: normal; color: var(--mute); user-select: none; }
 
-/* ---- end ---- */
 .end { padding: 48px 0 56px; }
 .end p { margin: 0; font: 600 24px/1.2 var(--sans); letter-spacing: -.03em; }
 .end .get { margin-top: 18px; }
@@ -157,7 +150,6 @@ kbd {
 .foot a { color: var(--dim); } .foot a:hover { color: var(--text); }
 .foot::before { content: ""; position: absolute; top: -1px; left: 50%; width: 100vw; transform: translateX(-50%); border-top: 1px solid var(--line); }
 
-/* ---- responsive ---- */
 @media (max-width: 760px) {
   .spec { grid-template-columns: 1fr; gap: 14px; padding: 28px 0; }
   .rows > div { grid-template-columns: 96px 1fr; }

@@ -7,7 +7,6 @@ import (
 	"path/filepath"
 )
 
-// Settings are user preferences persisted between runs.
 type Settings struct {
 	Theme  string `json:"theme,omitempty"`
 	Images string `json:"images,omitempty"` // auto | kitty | blocks
@@ -44,7 +43,6 @@ func LoadSettings() (Settings, error) {
 	return s, json.Unmarshal(data, &s)
 }
 
-// SaveSettings merges fn's changes into the settings file.
 func SaveSettings(fn func(*Settings)) error {
 	s, _ := LoadSettings()
 	fn(&s)

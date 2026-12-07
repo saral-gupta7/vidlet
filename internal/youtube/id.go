@@ -1,4 +1,3 @@
-// Package youtube contains helpers for recognising YouTube URLs and IDs.
 package youtube
 
 import (
@@ -8,12 +7,10 @@ import (
 	"strings"
 )
 
-// ErrInvalidInput is returned when no video ID can be extracted.
 var ErrInvalidInput = errors.New("not a YouTube video URL or ID")
 
 var idRe = regexp.MustCompile(`^[A-Za-z0-9_-]{11}$`)
 
-// IsValidID reports whether s looks like a YouTube video ID.
 func IsValidID(s string) bool { return idRe.MatchString(s) }
 
 // ParseVideoID extracts the 11-character video ID from any common YouTube URL
@@ -61,7 +58,6 @@ func ParseVideoID(input string) (string, error) {
 	return id, nil
 }
 
-// WatchURL returns the canonical watch URL for id.
 func WatchURL(id string) string { return "https://www.youtube.com/watch?v=" + id }
 
 func firstSegment(p string) string {

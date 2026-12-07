@@ -1,13 +1,11 @@
 package tui
 
 import (
-	"fmt"
 	"strings"
 
 	"charm.land/bubbles/v2/key"
 	"charm.land/bubbles/v2/textinput"
 	tea "charm.land/bubbletea/v2"
-	"charm.land/lipgloss/v2"
 
 	"github.com/saral-gupta7/vidlet/internal/core"
 	"github.com/saral-gupta7/vidlet/internal/timecode"
@@ -37,7 +35,7 @@ type downloadTab struct {
 	from, to  textinput.Model
 	focus     field
 	chapter   int // 0 = custom, else chapters[i-1]
-	kind      int // index into core.MediaKinds
+	kind      int
 	qualities []int
 	quality   int // index into qualities (0 = best)
 	precise   bool
@@ -129,96 +127,6 @@ func (t *downloadTab) CapturesKey(k tea.KeyPressMsg) bool {
 	return false
 }
 
-func (t *downloadTab) fields() []field {
-	f := []field{fieldFrom, fieldTo}
-	if len(t.video.Chapters) > 0 {
-		f = append(f, fieldChapter)
-	}
-	f = append(f, fieldFormat)
-	if !t.kindV().IsAudio() && len(t.qualities) > 1 {
-		f = append(f, fieldQuality)
-	}
-	if req, err := t.request(); err == nil && req.IsClip() {
-		f = append(f, fieldCuts)
-	}
-	return append(f, fieldGo)
-}
-
-func (t *downloadTab) syncFocus() tea.Cmd {
-	t.from.Blur()
-	t.to.Blur()
-	switch t.focus {
-	case fieldFrom:
-		t.from.CursorEnd()
-		return t.from.Focus()
-	case fieldTo:
-		t.to.CursorEnd()
-		return t.to.Focus()
-	}
-	return nil
-}
-
-func (t *downloadTab) moveFocus(d int) tea.Cmd {
-	fs := t.fields()
-	idx := 0
-	for i, f := range fs {
-		if f == t.focus {
-			idx = i
-		}
-	}
-	t.focus = fs[clamp(idx+d, 0, len(fs)-1)]
-	return t.syncFocus()
-}
-
-func (t *downloadTab) focusField(f field) tea.Cmd {
-	t.focus = f
-	return t.syncFocus()
-}
-
-func (t *downloadTab) updateMouse(msg tea.MouseClickMsg) tea.Cmd {
-	if hit(msg, "dl:go") {
-		t.focus = fieldGo
-		t.syncFocus()
-		return t.start()
-	}
-	for _, f := range t.fields() {
-		id := fmt.Sprint(int(f))
-		switch {
-		case hit(msg, "dl:prev:"+id):
-			cmd := t.focusField(f)
-			t.change(f, -1)
-			return cmd
-		case hit(msg, "dl:next:"+id):
-			cmd := t.focusField(f)
-			t.change(f, 1)
-			return cmd
-		case hit(msg, "dl:row:"+id):
-			return t.focusField(f)
-		}
-	}
-	for _, j := range t.jobs.jobs {
-		id := fmt.Sprint(j.id)
-		switch {
-		case hit(msg, "job:open:"+id):
-			if err := core.Open(j.path); err != nil {
-				return toastErr(err)
-			}
-			return nil
-		case hit(msg, "job:reveal:"+id):
-			if err := core.Reveal(j.path); err != nil {
-				return toastErr(err)
-			}
-			return nil
-		case hit(msg, "job:copy:"+id):
-			return copyText("job", "file path", j.path)
-		case hit(msg, "job:cancel:"+id):
-			j.cancel()
-			return toast(toastInfo, "Canceling…")
-		}
-	}
-	return nil
-}
-
 func (t *downloadTab) Update(msg tea.Msg) (tab, tea.Cmd) {
 	if c, ok := isClick(msg); ok {
 		return t, t.updateMouse(c)
@@ -284,182 +192,10 @@ func (t *downloadTab) Update(msg tea.Msg) (tab, tea.Cmd) {
 	return t, nil
 }
 
-// change steps a selector field by d.
-func (t *downloadTab) change(f field, d int) {
-	switch f {
-	case fieldChapter:
-		n := len(t.video.Chapters) + 1
-		t.chapter = (t.chapter + d + n) % n
-		if t.chapter == 0 {
-			t.from.SetValue("0:00")
-			t.to.SetValue(timecode.Format(t.video.Duration))
-		} else {
-			c := t.video.Chapters[t.chapter-1]
-			t.from.SetValue(timecode.FormatPrecise(c.Start))
-			t.to.SetValue(timecode.FormatPrecise(c.End))
-		}
-	case fieldFormat:
-		t.kind = (t.kind + d + len(core.MediaKinds)) % len(core.MediaKinds)
-	case fieldQuality:
-		t.quality = (t.quality + d + len(t.qualities)) % len(t.qualities)
-	case fieldCuts:
-		t.precise = !t.precise
-	}
-}
-
-func (t *downloadTab) request() (core.DownloadRequest, error) {
-	start, err := timecode.Parse(t.from.Value())
-	if err != nil {
-		return core.DownloadRequest{}, fmt.Errorf("from: %w", err)
-	}
-	end, err := timecode.Parse(t.to.Value())
-	if err != nil {
-		return core.DownloadRequest{}, fmt.Errorf("to: %w", err)
-	}
-	if t.video.Duration > 0 && end >= t.video.Duration {
-		end = 0 // to the end
-	}
-	req := core.DownloadRequest{
-		Video: t.video, Kind: t.kindV(), MaxHeight: t.qualities[t.quality],
-		Start: start, End: end, Precise: t.precise, OutDir: t.sh.opts.OutDir,
-	}
-	return req, req.Validate()
-}
-
-func (t *downloadTab) describe(req core.DownloadRequest) string {
-	var parts []string
-	if req.IsClip() {
-		end := req.End
-		if end == 0 {
-			end = t.video.Duration
-		}
-		parts = append(parts, fmt.Sprintf("clip %s–%s", timecode.Format(req.Start), timecode.Format(end)))
-	} else {
-		parts = append(parts, "full")
-	}
-	parts = append(parts, string(req.Kind))
-	if !req.Kind.IsAudio() {
-		if req.MaxHeight > 0 {
-			parts = append(parts, fmt.Sprintf("%dp", req.MaxHeight))
-		} else {
-			parts = append(parts, "best")
-		}
-	}
-	if req.IsClip() && req.Precise {
-		parts = append(parts, "precise")
-	}
-	return strings.Join(parts, " · ")
-}
-
 func (t *downloadTab) start() tea.Cmd {
 	req, err := t.request()
 	if err != nil {
 		return toastErr(err)
 	}
 	return t.jobs.start(req, t.describe(req))
-}
-
-func (t *downloadTab) View(w, h int) string {
-	th := t.sh.theme
-	fs := t.fields()
-	has := func(f field) bool {
-		for _, x := range fs {
-			if x == f {
-				return true
-			}
-		}
-		return false
-	}
-
-	row := func(f field, label, control string) string {
-		marker := "  "
-		lbl := th.Label.Render(label)
-		if t.focus == f {
-			marker = lipgloss.NewStyle().Foreground(th.Accent).Bold(true).Render("▸ ")
-			lbl = lipgloss.NewStyle().Foreground(th.Accent).Width(12).Render(label)
-		}
-		return mark("dl:row:"+fmt.Sprint(int(f)), marker+lbl) + control
-	}
-	selector := func(f field, val string) string {
-		id := fmt.Sprint(int(f))
-		arrow := th.Faded
-		text := th.Text
-		if t.focus == f {
-			arrow = lipgloss.NewStyle().Foreground(th.Accent)
-			text = th.Title
-		}
-		return mark("dl:prev:"+id, arrow.Render("◂ ")) + mark("dl:row:"+id, text.Render(val)) + mark("dl:next:"+id, arrow.Render(" ▸"))
-	}
-	input := func(f field, ti textinput.Model) string {
-		box := lipgloss.NewStyle().Width(11).Render(ti.View())
-		if t.focus == f {
-			br := lipgloss.NewStyle().Foreground(th.Accent)
-			return mark("dl:row:"+fmt.Sprint(int(f)), br.Render("[")+box+br.Render("]"))
-		}
-		return mark("dl:row:"+fmt.Sprint(int(f)), th.Faded.Render("[")+box+th.Faded.Render("]"))
-	}
-
-	var lines []string
-	lines = append(lines, th.Section.Render("New download"), "")
-	lines = append(lines,
-		row(fieldFrom, "From", input(fieldFrom, t.from)+th.Faded.Render("  e.g. 1:20, 90, 1m30s")),
-		row(fieldTo, "To", input(fieldTo, t.to)+th.Faded.Render("  of "+timecode.Format(t.video.Duration))))
-	if has(fieldChapter) {
-		name := "Custom range"
-		if t.chapter > 0 {
-			c := t.video.Chapters[t.chapter-1]
-			name = fmt.Sprintf("%s  (%s–%s)", c.Title, timecode.Format(c.Start), timecode.Format(c.End))
-		}
-		lines = append(lines, row(fieldChapter, "Chapter", selector(fieldChapter, truncate(name, w-24))))
-	}
-	lines = append(lines, row(fieldFormat, "Format", selector(fieldFormat, t.kindV().Label())))
-	if has(fieldQuality) {
-		q := "Best available"
-		if h := t.qualities[t.quality]; h > 0 {
-			q = fmt.Sprintf("%dp", h)
-			if h <= 1080 {
-				q += th.Faded.Render("  H.264")
-			}
-		}
-		lines = append(lines, row(fieldQuality, "Quality", selector(fieldQuality, q)))
-	}
-	if has(fieldCuts) {
-		c := "Fast  " + th.Faded.Render("snaps to keyframes")
-		if t.precise {
-			c = "Precise  " + th.Faded.Render("frame-accurate, re-encodes edges")
-		}
-		lines = append(lines, row(fieldCuts, "Cuts", selector(fieldCuts, c)))
-	}
-
-	// Summary + button.
-	req, err := t.request()
-	summary := ""
-	if err != nil {
-		summary = th.Err.Render("✗ " + errText(err))
-	} else {
-		dur := t.video.Duration
-		if req.IsClip() {
-			end := req.End
-			if end == 0 {
-				end = dur
-			}
-			dur = end - req.Start
-		}
-		summary = th.Dim.Render(fmt.Sprintf("%s  ·  %s long", t.describe(req), timecode.Format(dur)))
-	}
-	btn := lipgloss.NewStyle().Padding(0, 2).Foreground(th.Muted).Border(lipgloss.RoundedBorder()).BorderForeground(th.Border)
-	if t.focus == fieldGo {
-		btn = btn.Foreground(lipgloss.Color("#FFFFFF")).Background(th.Accent).BorderForeground(th.Accent).Bold(true)
-	}
-	button := mark("dl:go", btn.Render("↓ Download"))
-	lines = append(lines, "", lipgloss.NewStyle().PaddingLeft(2).Render(lipgloss.JoinHorizontal(lipgloss.Center, button, "   ", summary)))
-
-	form := strings.Join(lines, "\n")
-	used := lipgloss.Height(form) + 3
-	jobsTitle := th.Section.Render("Downloads")
-	if n := t.jobs.running(); n > 0 {
-		jobsTitle += th.Faded.Render(fmt.Sprintf("  %d running", n))
-	}
-	maxJobs := max(1, (h-used-2)/2)
-	return form + "\n\n" + jobsTitle + "\n" + t.jobs.View(w, maxJobs)
 }

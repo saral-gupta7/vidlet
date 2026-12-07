@@ -1,4 +1,3 @@
-// Package timecode parses and formats human timestamps like 1:02:03.5.
 package timecode
 
 import (

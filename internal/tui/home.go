@@ -16,8 +16,6 @@ import (
 	"github.com/saral-gupta7/vidlet/internal/youtube"
 )
 
-// homeModel is the landing screen: a single input for a URL plus the videos
-// opened earlier in this session.
 type homeModel struct {
 	sh      *shared
 	input   textinput.Model
@@ -240,7 +238,6 @@ func (h homeModel) View(width, height int) string {
 	}
 	parts = append(parts, "", "", t.Faded.Render(strings.Join(help, "  ·  ")))
 
-	// Left-align everything inside a centered column.
 	col := lipgloss.NewStyle().Width(boxW).Render(lipgloss.JoinVertical(lipgloss.Left, centerLines(parts[:3], boxW)...) +
 		"\n" + lipgloss.JoinVertical(lipgloss.Left, parts[3:]...))
 	return lipgloss.Place(width, height, lipgloss.Center, lipgloss.Center, col)

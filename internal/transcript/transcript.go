@@ -1,5 +1,3 @@
-// Package transcript parses YouTube caption payloads (json3, WebVTT) into
-// segments and renders them as plain text, SRT, WebVTT or JSON.
 package transcript
 
 import (
@@ -14,14 +12,12 @@ import (
 	"github.com/saral-gupta7/vidlet/internal/timecode"
 )
 
-// Segment is one caption cue.
 type Segment struct {
 	Start float64 `json:"start"`
 	End   float64 `json:"end"`
 	Text  string  `json:"text"`
 }
 
-// Transcript is a parsed caption track.
 type Transcript struct {
 	VideoID  string    `json:"videoId"`
 	Lang     string    `json:"lang"`
@@ -30,7 +26,6 @@ type Transcript struct {
 	Segments []Segment `json:"segments"`
 }
 
-// Format is an output format.
 type Format string
 
 const (
@@ -40,10 +35,8 @@ const (
 	FormatJSON Format = "json"
 )
 
-// Formats lists all supported formats in display order.
 var Formats = []Format{FormatText, FormatSRT, FormatVTT, FormatJSON}
 
-// ParseFormat validates a format name.
 func ParseFormat(s string) (Format, error) {
 	for _, f := range Formats {
 		if strings.EqualFold(s, string(f)) {
@@ -56,8 +49,6 @@ func ParseFormat(s string) (Format, error) {
 	return "", fmt.Errorf("unknown transcript format %q (want txt, srt, vtt or json)", s)
 }
 
-// ---- json3 ------------------------------------------------------------------
-
 type json3Doc struct {
 	Events []struct {
 		TStartMs    int64 `json:"tStartMs"`
@@ -68,7 +59,6 @@ type json3Doc struct {
 	} `json:"events"`
 }
 
-// ParseJSON3 parses YouTube's json3 caption format.
 func ParseJSON3(data []byte) ([]Segment, error) {
 	var doc json3Doc
 	if err := json.Unmarshal(data, &doc); err != nil {
@@ -95,8 +85,6 @@ func ParseJSON3(data []byte) ([]Segment, error) {
 	}
 	return normalize(out), nil
 }
-
-// ---- WebVTT -----------------------------------------------------------------
 
 var (
 	tagRe    = regexp.MustCompile(`<[^>]*>`)
@@ -163,9 +151,6 @@ func parseVTTTime(s string) (float64, error) {
 	return timecode.Parse(strings.ReplaceAll(s, ",", "."))
 }
 
-// ---- rendering ----------------------------------------------------------------
-
-// Render writes the transcript in the requested format.
 func (t *Transcript) Render(f Format, timestamps bool) (string, error) {
 	switch f {
 	case FormatText:
@@ -218,7 +203,6 @@ func (t *Transcript) Text(timestamps bool) string {
 	return b.String()
 }
 
-// WordCount returns an approximate number of words.
 func (t *Transcript) WordCount() int {
 	n := 0
 	for _, s := range t.Segments {
@@ -226,8 +210,6 @@ func (t *Transcript) WordCount() int {
 	}
 	return n
 }
-
-// ---- helpers -------------------------------------------------------------------
 
 func cleanText(s string) string {
 	s = html.UnescapeString(s)

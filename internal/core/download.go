@@ -13,7 +13,6 @@ import (
 	"github.com/saral-gupta7/vidlet/internal/ytdlp"
 )
 
-// MediaKind is what to produce.
 type MediaKind string
 
 const (
@@ -22,10 +21,8 @@ const (
 	MediaM4A   MediaKind = "m4a"
 )
 
-// MediaKinds lists kinds in display order.
 var MediaKinds = []MediaKind{MediaVideo, MediaMP3, MediaM4A}
 
-// Label is a human name for the kind.
 func (k MediaKind) Label() string {
 	switch k {
 	case MediaMP3:
@@ -36,10 +33,8 @@ func (k MediaKind) Label() string {
 	return "MP4 video"
 }
 
-// IsAudio reports whether the kind is audio-only.
 func (k MediaKind) IsAudio() bool { return k != MediaVideo }
 
-// ParseMediaKind validates a kind name.
 func ParseMediaKind(s string) (MediaKind, error) {
 	for _, k := range MediaKinds {
 		if strings.EqualFold(s, string(k)) {
@@ -55,7 +50,6 @@ func ParseMediaKind(s string) (MediaKind, error) {
 	return "", fmt.Errorf("unknown format %q (want mp4, mp3 or m4a)", s)
 }
 
-// DownloadRequest describes a download or clip.
 type DownloadRequest struct {
 	Video     *Video
 	Kind      MediaKind
@@ -66,12 +60,10 @@ type DownloadRequest struct {
 	OutDir    string
 }
 
-// IsClip reports whether the request covers only part of the video.
 func (r DownloadRequest) IsClip() bool {
 	return r.Start > 0 || (r.End > 0 && (r.Video.Duration == 0 || r.End < r.Video.Duration))
 }
 
-// Validate checks the range against the video.
 func (r DownloadRequest) Validate() error {
 	if r.Video == nil {
 		return errors.New("no video")
@@ -96,7 +88,6 @@ func (r DownloadRequest) Validate() error {
 	return nil
 }
 
-// Download runs the request and returns the output file path.
 func (s *Service) Download(ctx context.Context, r DownloadRequest, onEvent func(ytdlp.Event)) (string, error) {
 	if err := r.Validate(); err != nil {
 		return "", err

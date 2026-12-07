@@ -12,10 +12,8 @@ import (
 	"github.com/saral-gupta7/vidlet/internal/timecode"
 )
 
-// tab is one feature panel on the video screen.
 type tab interface {
 	Title() string
-	// Activate is called every time the tab becomes visible.
 	Activate() tea.Cmd
 	Update(tea.Msg) (tab, tea.Cmd)
 	View(width, height int) string
@@ -181,7 +179,6 @@ func (m *videoModel) tabBar(width int) string {
 	}
 	bar := lipgloss.JoinHorizontal(lipgloss.Top, parts...)
 
-	// Underline: accent under the active tab, faint elsewhere.
 	var under strings.Builder
 	for i, p := range parts {
 		w := lipgloss.Width(p)

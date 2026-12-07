@@ -3,23 +3,20 @@
   const $$ = (s) => document.querySelectorAll(s);
   const DL = "https://github.com/saral-gupta7/vidlet/releases/latest/download/";
 
-  // copy buttons
   $$(".copy").forEach((btn) => btn.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(document.getElementById(btn.dataset.target).textContent);
       btn.classList.add("done");
       btn.firstElementChild.textContent = "copied";
       setTimeout(() => { btn.classList.remove("done"); btn.firstElementChild.textContent = "copy"; }, 1300);
-    } catch { /* clipboard unavailable */ }
+    } catch {}
   }));
 
-  // install method switch
   $$(".seg button").forEach((b) => b.addEventListener("click", () => {
     $$(".seg button").forEach((x) => x.setAttribute("aria-selected", x === b));
     $("#cmd").textContent = b.dataset.cmd;
   }));
 
-  // download: best guess for this OS
   const ua = navigator.userAgent;
   const pick = /Windows/.test(ua) ? ["Windows", "vidlet_windows_amd64.zip"]
     : /Mac/.test(ua) ? ["macOS", "vidlet_darwin_arm64.tar.gz"]
@@ -29,11 +26,9 @@
     $("#download-label").textContent = `Download for ${pick[0]}`;
   }
 
-  // theme swatches
   const sw = ["#FF4D6D", "#7AA2F7", "#CBA6F7", "#EBBCBA", "#FE8019", "#88C0D0", "#FF79C6", "#39FF14", "#E4E4E7"];
   $("#swatches").innerHTML = sw.map((c) => `<i style="background:${c}"></i>`).join("");
 
-  // terminal demo
   const shots = {
     info: "Every metadata field has its own copy button.",
     thumbnail: "Thumbnails in every size, previewed inline.",
