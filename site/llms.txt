@@ -1,0 +1,55 @@
+# vidlet
+
+> vidlet is an open-source terminal app (TUI) for YouTube: inspect video metadata, preview and save thumbnails, read and search transcripts, and cut clips to MP4, MP3 or M4A. Written in Go, built on yt-dlp and ffmpeg.
+
+- Website: https://vidlet.srlgpta.xyz/
+- Source: https://github.com/saral-gupta7/vidlet
+- Releases: https://github.com/saral-gupta7/vidlet/releases/latest
+- License: MIT
+- Author: Saral Gupta (https://srlgpta.xyz)
+
+## Install
+
+Requires yt-dlp and ffmpeg (plus deno for yt-dlp's YouTube support): brew install yt-dlp ffmpeg deno.
+
+```sh
+curl -fsSL https://vidlet.srlgpta.xyz/install.sh | sh                          # macOS / Linux
+go install github.com/saral-gupta7/vidlet/cmd/vidlet@latest      # Go 1.26+
+```
+
+Prebuilt binaries for macOS, Linux and Windows (amd64, arm64): https://github.com/saral-gupta7/vidlet/releases/latest
+
+## What it does
+
+- Metadata inspector with per-field copy: title, channel, stats, tags, chapters, description, raw yt-dlp JSON
+- Thumbnails in every size, previewed in the terminal (full resolution on kitty and Ghostty)
+- Transcripts in any caption language, with live search and export to TXT, SRT, VTT or JSON
+- Clips by timestamp or chapter as MP4, MP3 or M4A; only the requested range is downloaded
+- Mouse support and 9 themes with light and dark variants
+- Every feature is also a scriptable subcommand
+
+## Usage
+
+```sh
+vidlet                                  # open the app
+vidlet https://youtu.be/VIDEO_ID        # open a video
+vidlet info URL --json
+vidlet transcript URL --format srt > subs.srt
+vidlet clip URL --from 1:20 --to 1:45 --format mp3
+```
+
+Run `vidlet --help` or `vidlet <command> --help` for every flag.
+
+## FAQ
+
+### How do I download a YouTube transcript from the terminal?
+Run vidlet transcript URL --format srt (or txt, vtt, json). Add --lang to pick a language, or open vidlet and use the Transcript tab to search it live.
+
+### How do I cut a clip from a YouTube video without downloading the whole thing?
+Run vidlet clip URL --from 1:20 --to 1:45. vidlet uses yt-dlp's --download-sections so only that range is downloaded; --precise gives frame-accurate cuts.
+
+## Related tools by the same author
+
+- cue: https://cue.srlgpta.xyz/
+- pixel: https://pixel.srlgpta.xyz/
+- ports: https://ports.srlgpta.xyz/

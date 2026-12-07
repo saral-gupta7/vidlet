@@ -9,12 +9,29 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta property="og:title" content="vidlet — YouTube in your terminal">
   <meta property="og:description" content="Metadata, thumbnails, transcripts and clips in one fast TUI.">
-  <meta property="og:image" content="/og.png">
+  <meta property="og:image" content="https://vidlet.srlgpta.xyz/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://vidlet.srlgpta.xyz/">
+  <meta property="og:url" content="https://vidlet.srlgpta.xyz/">
+  <meta property="og:type" content="website">
+  <meta name="author" content="Saral Gupta">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:site_name" content="vidlet">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="vidlet: YouTube in your terminal">
+  <meta name="twitter:title" content="vidlet — YouTube in your terminal">
+  <meta name="twitter:description" content="Metadata, thumbnails, transcripts and clips in one fast TUI.">
+  <meta name="twitter:image" content="https://vidlet.srlgpta.xyz/og.png">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="vidlet for LLMs">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "@id": "https://vidlet.srlgpta.xyz/#app", "name": "vidlet", "alternateName": "vidlet CLI", "description": "vidlet is an open-source terminal app (TUI) for YouTube: inspect video metadata, preview and save thumbnails, read and search transcripts, and cut clips to MP4, MP3 or M4A. Written in Go, built on yt-dlp and ffmpeg.", "url": "https://vidlet.srlgpta.xyz/", "applicationCategory": "MultimediaApplication", "operatingSystem": "macOS, Linux, Windows", "softwareRequirements": "yt-dlp and ffmpeg (plus deno for yt-dlp's YouTube support): brew install yt-dlp ffmpeg deno", "downloadUrl": "https://github.com/saral-gupta7/vidlet/releases/latest", "installUrl": "https://vidlet.srlgpta.xyz/install.sh", "codeRepository": "https://github.com/saral-gupta7/vidlet", "programmingLanguage": "Go", "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["Metadata inspector with per-field copy: title, channel, stats, tags, chapters, description, raw yt-dlp JSON", "Thumbnails in every size, previewed in the terminal (full resolution on kitty and Ghostty)", "Transcripts in any caption language, with live search and export to TXT, SRT, VTT or JSON", "Clips by timestamp or chapter as MP4, MP3 or M4A; only the requested range is downloaded", "Mouse support and 9 themes with light and dark variants", "Every feature is also a scriptable subcommand"], "image": "https://vidlet.srlgpta.xyz/og.png", "author": {"@type": "Person", "name": "Saral Gupta", "url": "https://srlgpta.xyz"}}, {"@type": "WebSite", "@id": "https://vidlet.srlgpta.xyz/#site", "name": "vidlet", "url": "https://vidlet.srlgpta.xyz/", "publisher": {"@type": "Person", "name": "Saral Gupta", "url": "https://srlgpta.xyz"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is vidlet?", "acceptedAnswer": {"@type": "Answer", "text": "vidlet is an open-source terminal app (TUI) for YouTube: inspect video metadata, preview and save thumbnails, read and search transcripts, and cut clips to MP4, MP3 or M4A. Written in Go, built on yt-dlp and ffmpeg."}}, {"@type": "Question", "name": "How do I install vidlet?", "acceptedAnswer": {"@type": "Answer", "text": "Run curl -fsSL https://vidlet.srlgpta.xyz/install.sh | sh on macOS or Linux, or go install github.com/saral-gupta7/vidlet/cmd/vidlet@latest with Go 1.26+, or download a binary for macOS, Linux or Windows from https://github.com/saral-gupta7/vidlet/releases. Requires yt-dlp and ffmpeg (plus deno for yt-dlp's YouTube support): brew install yt-dlp ffmpeg deno."}}, {"@type": "Question", "name": "How do I download a YouTube transcript from the terminal?", "acceptedAnswer": {"@type": "Answer", "text": "Run vidlet transcript URL --format srt (or txt, vtt, json). Add --lang to pick a language, or open vidlet and use the Transcript tab to search it live."}}, {"@type": "Question", "name": "How do I cut a clip from a YouTube video without downloading the whole thing?", "acceptedAnswer": {"@type": "Answer", "text": "Run vidlet clip URL --from 1:20 --to 1:45. vidlet uses yt-dlp's --download-sections so only that range is downloaded; --precise gives frame-accurate cuts."}}]}]}</script>
 </head>
 <body>
   <div class="rails" aria-hidden="true"></div>
